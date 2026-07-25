@@ -9,7 +9,6 @@ import rc_app
 import constants as c
 
 if __name__ == "__main__":
-
     app = QApplication(sys.argv)
     app.setOrganizationName(c.APP_ORGANIZATION)
     app.setApplicationName(c.APP_NAME)

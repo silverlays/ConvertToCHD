@@ -10,12 +10,12 @@ class Settings(QSettings):
         super().__init__(c.APP_ORGANIZATION, c.APP_NAME)
 
     @property
-    def useNativeCHDMan(self) -> bool:
-        return bool(self.value("useNativeCHDMan", True, bool))
+    def useExternalCHDMan(self) -> bool:
+        return bool(self.value("useExternalCHDMan", False, bool))
 
-    @useNativeCHDMan.setter
-    def useNativeCHDMan(self, value: bool):
-        self.setValue("useNativeCHDMan", value)
+    @useExternalCHDMan.setter
+    def useExternalCHDMan(self, value: bool):
+        self.setValue("useExternalCHDMan", value)
 
     @property
     def useSamePathForOutput(self) -> bool:
@@ -30,9 +30,10 @@ class Settings(QSettings):
         return str(self.value("defaultOutputFolder", c.APP_ROOT_PATH, str))
 
     @defaultOutputFolder.setter
-    def defaultOutputFolder(self, value: Path):
-        if value.exists():
-            self.setValue("defaultOutputFolder", str(value.resolve()))
+    def defaultOutputFolder(self, value: str):
+        path = Path(value)
+        if path.exists():
+            self.setValue("defaultOutputFolder", str(path.resolve()))
 
 
 settings = Settings()
