@@ -1,0 +1,5 @@
+[project]
+name = "ConvertToCHD"
+
+[tool.pyside6-project]
+files = ["app.py", "app.qrc", "constants.py", "chdman_handler.py", "options.py", "ui/mainwindow.ui", "ui/options.ui", "tools/chdman.exe"]
