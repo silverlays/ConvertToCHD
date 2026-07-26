@@ -48,11 +48,8 @@ class CHDManHandler(QThread):
 
     @staticmethod
     def get_chdman_path() -> str:
-        internal_chdman_path = Path("./tools/chdman.exe")
+        internal_chdman_path = Path(__file__).parent.joinpath("tools/chdman.exe")
         external_chdman_path = Path(c.APP_ROOT_PATH / "chdman.exe")
-
-        print(f"{internal_chdman_path}... ", internal_chdman_path.exists())
-        print(f"{external_chdman_path}... ", external_chdman_path.exists())
 
         return (
             str(external_chdman_path)

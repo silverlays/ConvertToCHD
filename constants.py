@@ -9,7 +9,7 @@ APP_ORGANIZATION = "INFORLAC"
 APP_ROOT_PATH = (
     Path(".")
     if not hasattr(sys.modules[__name__], "__compiled__")
-    else Path(sys.argv[0])
+    else Path(sys.argv[0]).parent
 )
 
 MAX_CD_SIZE = 751_619_277
