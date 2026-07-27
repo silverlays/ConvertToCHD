@@ -7,7 +7,7 @@ This program was made to simplify the creation of CHD files (MAME Compressed for
 - Decompress any .CHD to CUE/BIN.
 - The program automaticly detect which format to use ("createcd", "createdvd", "extractcd", "extractdvd") based on the source size and format.
 - By default, the program use the internal CHDMan.exe include in the executable, but you have an option to use your own CHDMan.exe (if located beside the program).
-- By default, the program use the same directory as the input file to convert, but you have an option to specify a default output directory.
+- By default, the program use the same directory as the input file for the output file, but you have an option to specify a default output directory.
 
 ## Usage
 Simply drag & drop any .CUE/.ISO file into the software and click Launch.
