@@ -46,6 +46,7 @@ class InputFile(QObject):
                 self._operation = c.OperationType.EXTRACT_CD
             elif CHDManHandler.isDVD(self._path):
                 self._operation = c.OperationType.EXTRACT_DVD
+            return
         elif self._path.suffix == ".cue":
             self._total_size = sum(
                 f.stat().st_size for f in self._extractFilesFromCue()
