@@ -1,6 +1,5 @@
 import locale
 import re
-from enum import Enum
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal, Slot, QObject
@@ -206,9 +205,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.input_le.setText(filename.replace("/", "\\"))
 
     def showOutputFileDialog(self):
-        filename, test = QFileDialog.getSaveFileName(
+        extension = (
+            "chd"
+            if (
+                self.input_file.Operation == c.OperationType.CREATE_CD
+                or self.input_file.Operation == c.OperationType.CREATE_DVD
+            )
+            else "cue"
+        )
+        filename, _ = QFileDialog.getSaveFileName(
             caption="Choose a destination",
-            filter="Supported type (*.chd)",
+            filter=f"Supported type (*.{extension})",
             options=QFileDialog.Option.DontUseNativeDialog,
             dir=(
                 str(self.input_file.InputPath.parent)
@@ -218,7 +225,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         )
         if filename:
             filename = filename.replace("/", "\\")
-            filename = filename + ".chd" if not filename.endswith(".chd") else filename
+            filename = (
+                filename + f".{extension}"
+                if not filename.endswith(f".{extension}")
+                else filename
+            )
             self.output_le.setText(filename)
 
     def showOptionsDialog(self):
@@ -245,7 +256,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.chdman_thread = CHDManHandler(
             self.input_file.Operation,
             self.input_file.InputPath,
-            self.input_file.OutputPath,
+            Path(self.output_le.text()),
         )
         self.chdman_thread.started.connect(lambda: self.setEnabled(False))
         self.chdman_thread.output_ready.connect(self.thread_progress)
